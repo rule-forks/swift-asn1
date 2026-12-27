@@ -176,6 +176,43 @@ extension `SwiftASN1 Tests` {
     }
 
     @Test
+    func `the bytes of a checked string are set to other valid bytes`() throws {
+        var ia5: ASN1IA5String = "a"
+        ia5.bytes = [0x7F]
+        var printable: ASN1PrintableString = "a"
+        printable.bytes = [0x42]
+        var visible: ASN1VisibleString = "a"
+        visible.bytes = [0x2A]
+        #expect([String(ia5), String(printable), String(visible)] == ["\u{7F}", "B", "*"])
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `setting bytes that a checked string refuses traps, as Apple's does`() async {
+        await #expect(processExitsWith: .failure) {
+            var string: ASN1IA5String = "a"
+            string.bytes = [0x80]
+            print(string.bytes.count)
+        }
+        await #expect(processExitsWith: .failure) {
+            var string: ASN1PrintableString = "a"
+            string.bytes = [0x2A]
+            print(string.bytes.count)
+        }
+        await #expect(processExitsWith: .failure) {
+            var string: ASN1VisibleString = "a"
+            string.bytes = [0x7F]
+            print(string.bytes.count)
+        }
+    }
+
+    @Test
+    func `an object identifier prints the largest component it is made with`() throws {
+        let identifier = try ASN1ObjectIdentifier(elements: [1, 2, .max])
+        #expect(identifier.description == "1.2.18446744073709551615")
+        #expect(identifier.oidComponents == [1, 2, .max])
+    }
+
+    @Test
     func `the fields of a time are set one by one`() throws {
         var time = try GeneralizedTime(year: 2024, month: 2, day: 29, hours: 1, minutes: 2, seconds: 3, fractionalSeconds: 0.5)
         time.hours = 23

@@ -53,7 +53,7 @@ extension ASN1PrintableString {
 
     public var bytes: ArraySlice<UInt8> {
         get { self.base.bytes }
-        set { self.base.bytes = newValue }
+        set { self = ASN1Error.trapping { try Self(contentBytes: newValue) } }
     }
 
     public func serialize(into coder: inout DER.Serializer, withIdentifier identifier: ASN1Identifier) throws {
