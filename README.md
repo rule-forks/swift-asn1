@@ -1,8 +1,8 @@
 # swift-asn1
 
-Building this package gives a work under the AGPL 3.0 (`LICENSE`) or under rule.codes' commercial licence, sold at https://rule.codes.
+A fork of [apple/swift-asn1](https://github.com/apple/swift-asn1) 1.8.1: its API over rule.codes' packages. Not affiliated with apple.
 
-A fork of `apple/swift-asn1`. Not affiliated with `apple`.
+The original is the work of apple, under the Apache 2.0 licence, and is available at the link above. Its code in this fork keeps that licence and its notice (`LICENSE-APACHE` and `NOTICE`). rule.codes' own code is under the AGPL 3.0 only, so the package as a whole is under the AGPL 3.0 (`LICENSE`), or under the [commercial licence](https://rule.codes/licence), which is not on sale yet.
 
 The API of Apple's [swift-asn1](https://github.com/apple/swift-asn1) 1.8.1, over rule.codes' [iso-8824](https://github.com/rule-codes/iso-8824) (ASN.1), [iso-8825](https://github.com/rule-codes/iso-8825) (BER and DER) and [ietf-rfc-4648](https://github.com/rule-codes/ietf-rfc-4648) (Base64).
 
@@ -58,6 +58,11 @@ No rule.codes package depends on this one.
 - input `a fraction of a second below 0.0001`: a `GeneralizedTime` made from such `fractionalSeconds`, such as `1e-12`, is written with its digits. Apple's takes the digits from Swift's text of the number, which has an exponent there, and writes `.-12` for `1e-12`: not a time, by the same section of RFC 4517.
 - input `an equals sign out of place in PEM`: a `PEMDocument` whose Base64 has a `=` in the wrong place or one too many, such as `AQ=A`, `====` or `AQID=`, is refused. Apple's reads it on Linux as if it were good. RFC 7468, section 2, asks for Base64 as RFC 4648, section 4, defines it, and there `=` stands only at the end, and only to fill the last four characters.
 
+## Notice
+
+The names, tests, documentation pages and the code marked above as Apple's are Apple's and the SwiftASN1 project authors', under the Apache 2.0 licence in `LICENSE-APACHE`, with their notice in `NOTICE` and their contributors in `CONTRIBUTORS.txt`. Each file that comes from the upstream keeps its header, and a changed one says so.
+
 ## License
 
-This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, tests, documentation pages and the code marked above as Apple's are Apple's and the SwiftASN1 project authors', under the Apache 2.0 licence in `LICENSE-APACHE`, with their notice in `NOTICE` and their contributors in `CONTRIBUTORS.txt`. Each file that comes from the upstream keeps its header, and a changed one says so.
+- rule.codes' own code: the AGPL 3.0 only (`LICENSE`), or the [commercial licence](https://rule.codes/licence), which is not on sale yet.
+- The original's code: the Apache 2.0 licence (`LICENSE-APACHE` and `NOTICE`).
