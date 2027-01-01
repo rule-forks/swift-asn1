@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import SwiftASN1
 import Testing
 
@@ -186,7 +187,7 @@ extension `SwiftASN1 Tests` {
         #expect([String(ia5), String(printable), String(visible)] == ["\u{7F}", "B", "*"])
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `setting bytes that a checked string refuses traps, as Apple's does`() async {
         await #expect(processExitsWith: .failure) {
             var string: ASN1IA5String = "a"
